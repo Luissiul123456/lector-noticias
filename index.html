@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulso Web — Lector de noticias</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <div class="marca">
+        <span class="marca-etiqueta">EDICIÓN EN TIEMPO REAL</span>
+        <h1 id="titulo">Pulso Web: Lector de noticias</h1>
+        <p class="subtitulo">Consulta dinámica de titulares con AJAX, Fetch y JSON.</p>
+      </div>
+      <div class="acciones-superiores">
+        <label class="selector-etiqueta" for="selector-fuente">Fuente API</label>
+        <select id="selector-fuente" aria-label="Seleccionar proveedor de noticias">
+          <option value="gnews">GNews API (español · API key)</option>
+          <option value="spaceflight">Spaceflight News v4 (sin clave)</option>
+        </select>
+        <button type="button" id="btn-actualizar" class="btn-primario">
+          <span class="icono-recarga" aria-hidden="true">&#8635;</span>
+          <span class="texto-boton">Actualizar noticias</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenido-principal">
+    <section class="barra-controles" aria-label="Filtros y búsqueda">
+      <div class="categorias" role="group" aria-label="Categorías de noticias">
+        <button type="button" class="chip activa" data-categoria="general"
+                aria-pressed="true">General</button>
+        <button type="button" class="chip" data-categoria="technology"
+                aria-pressed="false">Tecnología</button>
+        <button type="button" class="chip" data-categoria="science"
+                aria-pressed="false">Ciencia</button>
+        <button type="button" class="chip" data-categoria="business"
+                aria-pressed="false">Negocios</button>
+        <button type="button" class="chip" data-categoria="sports"
+                aria-pressed="false">Deportes</button>
+      </div>
+      <form id="form-buscar" class="busqueda-form" role="search">
+        <input type="search" id="input-buscar"
+               placeholder="Buscar tema o palabra clave..."
+               aria-label="Buscar noticias por palabra clave" />
+        <button type="submit" class="btn-secundario">Buscar</button>
+      </form>
+    </section>
+
+    <div id="barra-estado" class="barra-estado" role="status" aria-live="polite">
+      <span id="texto-estado">Preparando solicitud...</span>
+      <span id="marca-tiempo" class="marca-tiempo"></span>
+    </div>
+
+    <section id="panel-mensaje" class="panel-mensaje oculto" role="alert"></section>
+
+    <section id="contenedor-noticias" class="noticias-grid"
+             aria-label="Listado de noticias recientes" aria-live="polite"></section>
+  </main>
+
+  <footer class="pie-app">
+    <p>HTML5, CSS3 y JavaScript (Fetch API + JSON) · Datos provistos por API externa.</p>
+  </footer>
+
+  <dialog id="modal-noticia" class="modal-noticia" aria-labelledby="modal-titulo">
+    <article class="modal-contenido">
+      <button type="button" id="btn-cerrar-modal" class="btn-cerrar"
+              aria-label="Cerrar lectura">&times;</button>
+      <div class="modal-imagen-wrap">
+        <img id="modal-imagen" src="" alt="" />
+      </div>
+      <div class="modal-cuerpo">
+        <p id="modal-meta" class="modal-meta"></p>
+        <h2 id="modal-titulo" class="modal-titulo"></h2>
+        <p id="modal-resumen" class="modal-resumen"></p>
+        <div class="modal-acciones">
+          <a id="modal-enlace" class="btn-primario enlace-externo" href="#"
+             target="_blank" rel="noopener noreferrer">Leer artículo completo &#8599;</a>
+          <button type="button" id="btn-volver-modal" class="btn-secundario">Cerrar</button>
+        </div>
+      </div>
+    </article>
+  </dialog>
+</body>
+</html>
